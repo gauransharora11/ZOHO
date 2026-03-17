@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered customer support ticket auto-responder that classifies and responds to tickets instantly.">
+    <title>Antigravity AI — Support Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- ─── Header ─────────────────────────────────────────────────── -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🤖</div>
+            <div class="logo-text">
+                <h1>Antigravity AI</h1>
+                <span>Customer Support Agent</span>
+            </div>
+        </div>
+        <div class="header-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Tickets</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-resolved">0</div>
+                <div class="stat-label">Resolved</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-escalated">0</div>
+                <div class="stat-label">Escalated</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── Main ───────────────────────────────────────────────────── -->
+    <div class="main-container">
+
+        <!-- ─── Sidebar ────────────────────────────────────────────── -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📋 Ticket History</h2>
+            </div>
+            <div class="ticket-list" id="ticket-list">
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <p>No tickets yet.<br>Submit one to get started!</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ─── Content ────────────────────────────────────────────── -->
+        <main class="content-area">
+
+            <!-- Submit Form -->
+            <div class="form-card">
+                <div class="form-card-title">🎫 Submit a Support Ticket</div>
+                <div class="form-card-subtitle">Our AI agent will instantly classify and respond to your ticket.</div>
+
+                <form id="ticket-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-name">Your Name (optional)</label>
+                            <input type="text" id="user-name" placeholder="e.g. John Doe" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket-subject">Subject *</label>
+                            <input type="text" id="ticket-subject" placeholder="Brief summary of your issue" required>
+                        </div>
+                    </div>
+                    <div class="form-group full-width" style="margin-bottom: 16px;">
+                        <label for="ticket-description">Description *</label>
+                        <textarea id="ticket-description" placeholder="Describe your issue in detail — what happened, when it started, any error messages..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span id="btn-text">⚡ Process with AI Agent</span>
+                        <div class="spinner" id="btn-spinner" style="display:none;"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Response Area -->
+            <div id="response-area">
+                <div class="welcome-state" id="welcome-state">
+                    <div class="welcome-icon">🧠</div>
+                    <h2>AI Agent Ready</h2>
+                    <p>Submit a ticket above and the AI agent will automatically classify it, detect urgency, and generate a professional response in real-time.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
